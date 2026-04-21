@@ -9,9 +9,9 @@ class ConstructorLocators:
     # Таб "Начинки"
     FILLINGS_TAB = (By.XPATH, "//span[text()='Начинки']/parent::div")
 
-    # Заголовок секции "Булки"
-    BUNS_SECTION = (By.XPATH, "//h2[text()='Булки']")
-    # Заголовок секции "Соусы"
-    SAUCES_SECTION = (By.XPATH, "//h2[text()='Соусы']")
-    # Заголовок секции "Начинки"
-    FILLINGS_SECTION = (By.XPATH, "//h2[text()='Начинки']")
+    # Карточка ингредиента из раздела "Булки" (по href с id)
+    BUNS_INGREDIENT = (By.XPATH, "//a[contains(@href,'/ingredient/61c0c5a71d1f82001bdaaa6d')]")
+    # Карточка ингредиента из раздела "Соусы" (по href с id)
+    SAUCES_INGREDIENT = (By.XPATH, "//a[contains(@href,'/ingredient/61c0c5a71d1f82001bdaaa72')]")
+    # Карточка ингредиента из раздела "Начинки" (по href с id)
+    FILLINGS_INGREDIENT = (By.XPATH, "//a[contains(@href,'/ingredient/61c0c5a71d1f82001bdaaa6f')]")

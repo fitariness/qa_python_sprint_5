@@ -40,23 +40,29 @@ def account_page(driver):
     return AccountPage(driver)
 
 
-@pytest.fixture
-def registered_user(auth_page):
-    for _ in range(5):
-        creds = {
-            "name": generate_name(),
-            "email": generate_email(firstname="arina", lastname="chalysh", cohort="043"),
-            "password": generate_password(6),
-        }
-        auth_page.open_register()
-        auth_page.register(creds["name"], creds["email"], creds["password"])
-        try:
-            auth_page.wait_url_contains("/login", timeout=6)
-            return creds
-        except TimeoutException:
-            continue
+def _create_single_user():
+    return {
+        "name": generate_name(),
+        "email": generate_email(firstname="arina", lastname="chalysh", cohort="043"),
+        "password": generate_password(6),
+    }
 
-    raise AssertionError("Не удалось зарегистрировать нового пользователя после 5 попыток")
+
+@pytest.fixture(scope="session")
+def registered_user():
+    temp_driver = webdriver.Chrome()
+    temp_auth_page = AuthPage(temp_driver)
+    creds = _create_single_user()
+    temp_auth_page.open_register()
+    temp_auth_page.register(creds["name"], creds["email"], creds["password"])
+    try:
+        temp_auth_page.wait_url_contains("/login", timeout=8)
+    except TimeoutException as exc:
+        temp_driver.quit()
+        raise AssertionError("Не удалось зарегистрировать тестового пользователя") from exc
+
+    temp_driver.quit()
+    return creds
 
 
 @pytest.fixture

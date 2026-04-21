@@ -5,9 +5,9 @@ class AuthLocators:
     # Заголовок страницы "Вход"
     LOGIN_TITLE = (By.XPATH, "//h2[text()='Вход']")
     # Поле email на странице входа
-    LOGIN_EMAIL_INPUT = (By.NAME, "name")
+    LOGIN_EMAIL_INPUT = (By.XPATH, "//label[text()='Email']/following-sibling::input")
     # Поле пароля на странице входа
-    LOGIN_PASSWORD_INPUT = (By.CSS_SELECTOR, "input[type='password']")
+    LOGIN_PASSWORD_INPUT = (By.XPATH, "//label[text()='Пароль']/following-sibling::input[@type='password']")
     # Кнопка "Войти"
     LOGIN_SUBMIT_BUTTON = (By.XPATH, "//button[text()='Войти']")
     # Ссылка "Зарегистрироваться" на странице входа
@@ -18,11 +18,11 @@ class AuthLocators:
     # Заголовок страницы "Регистрация"
     REGISTER_TITLE = (By.XPATH, "//h2[text()='Регистрация']")
     # Поле "Имя" на регистрации
-    REGISTER_NAME_INPUT = (By.XPATH, "(//input[@name='name'])[1]")
+    REGISTER_NAME_INPUT = (By.XPATH, "//label[text()='Имя']/following-sibling::input")
     # Поле "Email" на регистрации
-    REGISTER_EMAIL_INPUT = (By.XPATH, "(//input[@name='name'])[2]")
+    REGISTER_EMAIL_INPUT = (By.XPATH, "//label[text()='Email']/following-sibling::input")
     # Поле "Пароль" на регистрации
-    REGISTER_PASSWORD_INPUT = (By.CSS_SELECTOR, "input[type='password']")
+    REGISTER_PASSWORD_INPUT = (By.XPATH, "//label[text()='Пароль']/following-sibling::input[@type='password']")
     # Кнопка "Зарегистрироваться"
     REGISTER_SUBMIT_BUTTON = (By.XPATH, "//button[text()='Зарегистрироваться']")
     # Ссылка "Войти" на странице регистрации
@@ -33,7 +33,7 @@ class AuthLocators:
     # Заголовок страницы "Восстановление пароля"
     FORGOT_PASSWORD_TITLE = (By.XPATH, "//h2[text()='Восстановление пароля']")
     # Поле email на странице восстановления
-    FORGOT_EMAIL_INPUT = (By.NAME, "name")
+    FORGOT_EMAIL_INPUT = (By.XPATH, "//label[text()='Email']/following-sibling::input")
     # Кнопка "Восстановить"
     FORGOT_SUBMIT_BUTTON = (By.XPATH, "//button[text()='Восстановить']")
     # Ссылка "Войти" на странице восстановления
